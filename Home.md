@@ -1,88 +1,24 @@
-# High-Performance Distributed SSI Gateway for Industry 5.0
+# Title: Project Overview & High-Level Goals
 
 ## 🎯 Project Overview
-This project focuses on accelerating the verification of Decentralized Identities (SSI) and Verifiable Credentials (VCs) in high-traffic industrial environments. By implementing a **Hybrid Parallel Architecture (MPI + OpenMP)**, we aim to reduce verification latency and ensure real-time human-robot collaboration.
+In the era of Industry 5.0, the interaction between humans and autonomous systems requires instantaneous trust verification. This project implements a High-Performance Distributed SSI Gateway designed to handle the massive throughput of Verifiable Credentials (VCs) in industrial IoT environments.
 
-## 🏗️ Technical Architecture
-- **Inter-node Parallelism:** MPI (Message Passing Interface) for distributing credential batches across multiple nodes.
-- **Intra-node Parallelism:** Multi-threading (OpenMP/Threading) for overlapping I/O-bound DID resolution and compute-bound cryptographic math.
-- **Technology Stack:** Node.js (Veramo SDK), Python (mpi4py), Ubuntu, and Solidity (Sepolia).
+By leveraging High-Performance Computing (HPC) techniques, we eliminate the bottlenecks of traditional Serial Identity Management, providing a scalable solution for real-time authentication.
 
-## Environment Setup (Ubuntu, MPI, Python Venv)
-<img width="1078" height="188" alt="image" src="https://github.com/user-attachments/assets/4ca203e5-683a-4d54-be3e-10756b425915" />
-<img width="1390" height="128" alt="image" src="https://github.com/user-attachments/assets/a4e40043-00ef-4033-84c6-69d43e270bb2" />
-<img width="1491" height="295" alt="image" src="https://github.com/user-attachments/assets/c8cdc223-dddb-4a57-b9a6-7d37adbd94eb" />
+## 🛠️ Technology Stack
+* Identity Framework: [Veramo SDK](https://veramo.io/) (Node.js)
 
+* Parallel Orchestration: Python 3.10+ with mpi4py
 
-## Phase 1: Sequential Baseline (In Progress)
-Sequential Baseline & Workload Analysis
+* Communication Protocol: Message Passing Interface (MPI)
 
-### 1. Architectural Pivot: From `did:ethr` to `did:key`
-Initially, the gateway was configured to use **Sepolia Testnet (`did:ethr`)**. However, for High-Performance Computing (HPC) benchmarking, we transitioned to the **`did:key`** method.
+* Data Layer: SQLite with TypeORM for local identity persistence
 
-* **Reasoning:** `did:ethr` requires external RPC calls to the Ethereum blockchain, introducing unpredictable network latency. In an HPC context, our goal is to measure the **Parallel Efficiency of Cryptographic Math**, not the speed of the internet connection.
-* **Implementation:** The Veramo Agent was reconfigured using `KeyDIDProvider` and `KeyDidResolver`, allowing all cryptographic verification to execute locally on the CPU.
-``
-    // ✅ DID:key instead of did:ethr
-    new DIDManager({
-      store: new DIDStore(dbConnection),
-      defaultProvider: 'did:key',
-      providers: {
-        'did:key': new KeyDIDProvider({
-          defaultKms: 'local',
-        }),
-      },
-    }),
-``
+* DID Method: did:key (Optimized for local cryptographic benchmarking)
 
-### 2. Initial Workload Execution (100 Credentials)
-We performed a baseline test using 100 Verifiable Credentials (VCs) to verify the functional integrity of the local resolver and agent configuration.
+## 🚀 High-Level Goals
+* Latency Reduction: Transition from synchronous, network-dependent DID methods to local, high-speed cryptographic verification.
 
-* **Status:** Successful ✅
-* **Sequential Result:** 100 credentials verified in **0.016 seconds**.
-* **Observation:** Initial testing with 100 credentials showed execution times too low for meaningful parallel scaling. Since the overhead of spawning multiple MPI processes is higher than the task itself, the speedup would be negligible.
-<img width="1148" height="368" alt="image" src="https://github.com/user-attachments/assets/877aabe7-2cb3-446b-bbc9-437cf216bfea" />
+* Scalability: Demonstrate a linear speedup by distributing VC verification workloads across multiple CPU cores.
 
-
-<img width="1150" height="272" alt="image" src="https://github.com/user-attachments/assets/9244a19e-5fbb-48f0-9dde-ac84c3566fb9" />
-
----
-
-### 📊 Current Performance Benchmarks
-
-| Execution Mode | Workload (VCs) | Total Time (s) | Avg Time per VC |
-| :--- | :--- | :--- | :--- |
-| **Sequential (Baseline)** | 100 | 0.016s | 0.00016s |
-| **Sequential (Scaled)** | 10,000 | *Pending* | *Pending* |
-| **Parallel (MPI - 4 Cores)** | 10,000 | *In Progress* | *In Progress* |
-
----
-
-
-### 3. Scaling the Workload (10,000 Credentials)
-To provide a meaningful stress test for the **MPI** architecture, we scaled the generation to **10,000+ credentials**.
-
-* **Objective:** To achieve a sequential execution time that allows for observable "Speedup" when distributed across 4 CPU cores.
-* **HPC Concept - Amdahl's Law:** By increasing the workload size, we ensure that the parallelizable portion of the program dominates the sequential startup overhead (MPI Init), leading to a higher efficiency ratio.
-
-### 📊 Current Performance Benchmarks
-
-| Execution Mode | Workload (VCs) | Total Time (s) | Avg Time per VC |
-| :--- | :--- | :--- | :--- |
-| **Sequential (Baseline)** | 100 | 0.016s | 0.00016s |
-| **Sequential (Scaled)** | 10,000 | 39.733s | 0.0039733s |
-| **Parallel (MPI - 4 Cores)** | 10,000 | *In Progress* | *In Progress* |
-
----
-
-
-
-## 🛠️ Implementation Progress
-- [x] Environment Setup (Ubuntu, MPI, Python Venv)
-- [x] Functional `did:key` Workload Generation
-- [x] Sequential Baseline Measurement (10000 VCs)
-- [ ] **Phase 2:** MPI Master Integration (Orchestrating batch distribution)
-- [ ] **Phase 3:** Hybrid Parallelism (OpenMP/Multi-threading integration)
-
-
-- [ ] Phase 2: MPI Integration
+* Benchmarking: Establish a rigorous performance baseline to measure the efficiency of distributed SSI architectures.
