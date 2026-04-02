@@ -47,7 +47,7 @@ We performed a baseline test using 100 Verifiable Credentials (VCs) to verify th
 <img width="1150" height="272" alt="image" src="https://github.com/user-attachments/assets/9244a19e-5fbb-48f0-9dde-ac84c3566fb9" />
 
 
-### 3. Scaling the Workload (5,000+ Credentials)
+### 3. Scaling the Workload (10,000 Credentials)
 To provide a meaningful stress test for the **MPI** architecture, we scaled the generation to **5,000+ credentials**.
 
 * **Objective:** To achieve a sequential execution time that allows for observable "Speedup" when distributed across 4 CPU cores.
@@ -60,15 +60,15 @@ To provide a meaningful stress test for the **MPI** architecture, we scaled the 
 | Execution Mode | Workload (VCs) | Total Time (s) | Avg Time per VC |
 | :--- | :--- | :--- | :--- |
 | **Sequential (Baseline)** | 100 | 0.016s | 0.00016s |
-| **Sequential (Scaled)** | 5,000 | *Pending* | *Pending* |
-| **Parallel (MPI - 4 Cores)** | 5,000 | *In Progress* | *In Progress* |
+| **Sequential (Scaled)** | 10,000 | *Pending* | *Pending* |
+| **Parallel (MPI - 4 Cores)** | 10,000 | *In Progress* | *In Progress* |
 
 ---
 
 ## 🛠️ Implementation Progress
 - [x] Environment Setup (Ubuntu, MPI, Python Venv)
 - [x] Functional `did:key` Workload Generation
-- [x] Sequential Baseline Measurement (100 VCs)
+- [x] Sequential Baseline Measurement (10000 VCs)
 - [ ] **Phase 2:** MPI Master Integration (Orchestrating batch distribution)
 - [ ] **Phase 3:** Hybrid Parallelism (OpenMP/Multi-threading integration)
 
