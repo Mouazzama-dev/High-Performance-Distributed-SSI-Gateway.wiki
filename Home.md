@@ -60,7 +60,7 @@ We performed a baseline test using 100 Verifiable Credentials (VCs) to verify th
 
 
 ### 3. Scaling the Workload (10,000 Credentials)
-To provide a meaningful stress test for the **MPI** architecture, we scaled the generation to **5,000+ credentials**.
+To provide a meaningful stress test for the **MPI** architecture, we scaled the generation to **10,000+ credentials**.
 
 * **Objective:** To achieve a sequential execution time that allows for observable "Speedup" when distributed across 4 CPU cores.
 * **HPC Concept - Amdahl's Law:** By increasing the workload size, we ensure that the parallelizable portion of the program dominates the sequential startup overhead (MPI Init), leading to a higher efficiency ratio.
