@@ -8,13 +8,13 @@ This project focuses on accelerating the verification of Decentralized Identitie
 - **Intra-node Parallelism:** Multi-threading (OpenMP/Threading) for overlapping I/O-bound DID resolution and compute-bound cryptographic math.
 - **Technology Stack:** Node.js (Veramo SDK), Python (mpi4py), Ubuntu, and Solidity (Sepolia).
 
-## 📈 Current Status
-- [x] Environment Setup (Ubuntu, MPI, Python Venv)
+## Environment Setup (Ubuntu, MPI, Python Venv)
 <img width="1078" height="188" alt="image" src="https://github.com/user-attachments/assets/4ca203e5-683a-4d54-be3e-10756b425915" />
 <img width="1390" height="128" alt="image" src="https://github.com/user-attachments/assets/a4e40043-00ef-4033-84c6-69d43e270bb2" />
 <img width="1491" height="295" alt="image" src="https://github.com/user-attachments/assets/c8cdc223-dddb-4a57-b9a6-7d37adbd94eb" />
 
-- [ ] Phase 1: Sequential Baseline (In Progress)
+
+## Phase 1: Sequential Baseline (In Progress)
 Sequential Baseline & Workload Analysis
 
 ### 1. Architectural Pivot: From `did:ethr` to `did:key`
@@ -46,16 +46,9 @@ We performed a baseline test using 100 Verifiable Credentials (VCs) to verify th
 
 <img width="1150" height="272" alt="image" src="https://github.com/user-attachments/assets/9244a19e-5fbb-48f0-9dde-ac84c3566fb9" />
 
-
-### 3. Scaling the Workload (10,000 Credentials)
-To provide a meaningful stress test for the **MPI** architecture, we scaled the generation to **5,000+ credentials**.
-
-* **Objective:** To achieve a sequential execution time that allows for observable "Speedup" when distributed across 4 CPU cores.
-* **HPC Concept - Amdahl's Law:** By increasing the workload size, we ensure that the parallelizable portion of the program dominates the sequential startup overhead (MPI Init), leading to a higher efficiency ratio.
-
 ---
 
-## 📊 Current Performance Benchmarks
+### 📊 Current Performance Benchmarks
 
 | Execution Mode | Workload (VCs) | Total Time (s) | Avg Time per VC |
 | :--- | :--- | :--- | :--- |
@@ -64,6 +57,25 @@ To provide a meaningful stress test for the **MPI** architecture, we scaled the 
 | **Parallel (MPI - 4 Cores)** | 10,000 | *In Progress* | *In Progress* |
 
 ---
+
+
+### 3. Scaling the Workload (10,000 Credentials)
+To provide a meaningful stress test for the **MPI** architecture, we scaled the generation to **5,000+ credentials**.
+
+* **Objective:** To achieve a sequential execution time that allows for observable "Speedup" when distributed across 4 CPU cores.
+* **HPC Concept - Amdahl's Law:** By increasing the workload size, we ensure that the parallelizable portion of the program dominates the sequential startup overhead (MPI Init), leading to a higher efficiency ratio.
+
+### 📊 Current Performance Benchmarks
+
+| Execution Mode | Workload (VCs) | Total Time (s) | Avg Time per VC |
+| :--- | :--- | :--- | :--- |
+| **Sequential (Baseline)** | 100 | 0.016s | 0.00016s |
+| **Sequential (Scaled)** | 10,000 | 39.733s | 0.0039733s |
+| **Parallel (MPI - 4 Cores)** | 10,000 | *In Progress* | *In Progress* |
+
+---
+
+
 
 ## 🛠️ Implementation Progress
 - [x] Environment Setup (Ubuntu, MPI, Python Venv)
