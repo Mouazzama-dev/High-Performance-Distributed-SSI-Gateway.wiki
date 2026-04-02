@@ -42,7 +42,8 @@ We performed a baseline test using 100 Verifiable Credentials (VCs) to verify th
 * **Sequential Result:** 100 credentials verified in **0.016 seconds**.
 * **Observation:** Initial testing with 100 credentials showed execution times too low for meaningful parallel scaling. Since the overhead of spawning multiple MPI processes is higher than the task itself, the speedup would be negligible.
 <img width="1148" height="368" alt="image" src="https://github.com/user-attachments/assets/877aabe7-2cb3-446b-bbc9-437cf216bfea" />
-<img width="1150" height="272" alt="image" src="https://github.com/user-attachments/assets/9244a19e-5fbb-48f0-9dde-ac84c3566fb9" />
+
+
 <img width="1150" height="272" alt="image" src="https://github.com/user-attachments/assets/9244a19e-5fbb-48f0-9dde-ac84c3566fb9" />
 
 
@@ -71,8 +72,5 @@ To provide a meaningful stress test for the **MPI** architecture, we scaled the 
 - [ ] **Phase 2:** MPI Master Integration (Orchestrating batch distribution)
 - [ ] **Phase 3:** Hybrid Parallelism (OpenMP/Multi-threading integration)
 
-### 📸 Environment Evidence
-![Environment Setup](https://github.com/user-attachments/assets/4ca203e5-683a-4d54-be3e-10756b425915)
-![Package Configuration](https://github.com/user-attachments/assets/a4e40043-00ef-4033-84c6-69d43e270bb2)
-![System Readiness](https://github.com/user-attachments/assets/c8cdc223-dddb-4a57-b9a6-7d37adbd94eb)
+
 - [ ] Phase 2: MPI Integration
