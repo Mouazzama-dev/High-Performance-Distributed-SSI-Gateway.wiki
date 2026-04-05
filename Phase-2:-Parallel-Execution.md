@@ -20,6 +20,19 @@ The following table compares the performance of various parallel configurations 
 
 ---
 
+## 🧩 Parallelism Typology in our System
+
+To achieve maximum throughput, the system was evolved through three layers of parallel computing:
+
+### A. Data Parallelism (Inter-process)
+We utilized **MPI (Message Passing Interface)** to partition the 10,000 Verifiable Credentials into smaller chunks. Each CPU core (Rank) was responsible for a specific subset of data. This ensured that the cryptographic workload was distributed across the hardware's physical cores.
+
+### B. Task Parallelism (Intra-process)
+Inside each MPI Rank, we implemented **Asynchronous Task Parallelism**. Instead of verifying credentials one-by-one (blocking), we used a non-blocking event loop with a batching strategy. This allowed the system to initiate multiple verification tasks simultaneously, overlapping CPU-intensive signature checks with I/O-intensive database queries.
+
+### C. Hybrid Model (Optimized State)
+Our final solution is a **Hybrid Parallel Model**. By combining MPI for process-level scaling and Asynchronous Batching for task-level concurrency—powered by the Bun runtime—we effectively mitigated the overhead of the Veramo SDK and maximized the dual-core hardware performance.
+
 ## 🔍 Technical Analysis & Key Findings
 
 ### 1. The Impact of Task Parallelism (Batching)
