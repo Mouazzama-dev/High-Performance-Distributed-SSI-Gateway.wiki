@@ -40,3 +40,8 @@ The sendBatchToBlockchain function is responsible for sending the grouped transa
 Each worker independently performs the DID verification (via the runOperation() function) on the chunk of data assigned to it.
 The DID verification logic is the same as in the sequential model but done in parallel across multiple workers. Each worker checks if the device is authorized and then processes its assigned transactions.
 Once a worker finishes processing its data chunk, it sends the corresponding transactions to the blockchain in parallel with other workers.
+
+## Commands to run Data Parallelism:
+` source hpc_env/bin/activate `
+`cd src/data/`
+` node main.js`
