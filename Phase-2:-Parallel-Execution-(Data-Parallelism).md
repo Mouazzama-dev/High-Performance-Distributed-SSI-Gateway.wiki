@@ -34,3 +34,9 @@ While Worker 1 took longer due to retries, the overall execution time is still o
 ## Blockchain Transaction Handling
 
 The sendBatchToBlockchain function is responsible for sending the grouped transactions (batches) to the Ethereum blockchain. Each transaction includes the operation details (e.g., MOVE_UP, SWITCH_ON) and is logged using the logBatch function from the smart contract. The retries ensure robustness in case of transaction failures, making the process fault-tolerant.
+
+## In the parallel model:
+
+Each worker independently performs the DID verification (via the runOperation() function) on the chunk of data assigned to it.
+The DID verification logic is the same as in the sequential model but done in parallel across multiple workers. Each worker checks if the device is authorized and then processes its assigned transactions.
+Once a worker finishes processing its data chunk, it sends the corresponding transactions to the blockchain in parallel with other workers.
