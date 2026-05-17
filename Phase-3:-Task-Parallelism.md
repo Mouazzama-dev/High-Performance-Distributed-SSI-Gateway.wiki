@@ -240,4 +240,9 @@ The majority of the time was spent waiting for blockchain confirmations — this
 **Sentinel pattern:** Writing a `{ done: true }` sentinel into the shared queue is a clean and simple way for one worker to signal completion to another without any additional IPC mechanism.
  
 **Promise chaining for serialization:** The `nonceLock = nonceLock.then(...)` pattern guarantees sequential execution of async calls without manually managing a queue or mutex — each new call is automatically appended to the end of the chain.
+
+
+### How to Run task Parallelism:
+/Documents/Masters/HPC Project/veramo-poc/src/task$ node main_task.js
+
  
